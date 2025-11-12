@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashuku Prophecy | Web-Developer/Designer & digital-marketer </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+<style>
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    color: #fff;
+    background: linear-gradient(135deg, #000000, #1e1e1e, #1a2a6c);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    scroll-behavior: smooth;
+}
+
+/* ===== Animated Background ===== */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== Navbar ===== */
+header {
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    padding: 1rem 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #00aaff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #00aaff;
+}
+
+/* Mobile Menu */
+.nav-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+        width: 200px;
+        padding: 2rem 1rem;
+        gap: 1rem;
+        transition: 0.3s;
+        height: calc(100% - 70px);
+    }
+
+    .nav-links.show {
+        right: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+        color: #00aaff;
+    }
+}
+
+/* ===== Hero Section ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+}
+
+.hero h3 {
+    font-weight: 300;
+    margin: 0.8rem 0;
+}
+
+.highlight {
+    color: #00aaff;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.8rem;
+    background: #00aaff;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0088cc;
+}
+
+
+/* ===== Contact Section ===== */
+.contact-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+.contact-container form {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-container input,
+.contact-container textarea {
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    font-size: 1em;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    outline: none;
+    transition: border 0.3s, background 0.3s;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+    border-color: #00aaff;
+    background: rgba(0,0,0,0.5);
+}
+
+.contact-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-container button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #00aaff;
+    color: #fff;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-container button:hover {
+    background: #0088cc;
+    transform: scale(1.05);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .contact-container {
+        margin: 30px 1rem;
+        padding: 20px;
+    }
+}
+
+
+
+/* ===== Profile Picture ===== */
+.profile-pic {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #00aaff;
+    margin: 1.5rem 0;
+}
+
+/* ===== Sections ===== */
+section {
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 1rem auto;
+    color: #bbb;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.skill {
+    background: rgba(255,255,255,0.1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+}
+
+/* ===== Cards ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.1);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+/* ===== Contact ===== */
+.contact p {
+    margin: 1rem 0;
+    color: #bbb;
+}
+
+footer {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 60px 20px 30px;
+  text-align: left;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+  margin: 15px;
+}
+
+.footer-section h3 {
+  color: #00aaff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #ccc;
+  text-decoration: none;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.footer-section a:hover {
+  color: #00aaff;
+}
+
+.footer-socials {
+  margin-top: 20px;
+}
+
+.footer-socials a {
+  color: #fff;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.footer-socials a:hover {
+  color: #00aaff;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}
+
+nav{
+    display:flex;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    
+}
+
+nav a :hover{
+    text-decoration:underline;
+    
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <nav>
+        <div class="logo" style="text-align: left;">MyPortfolio<span>.</span></div>
+        <div class="nav-toggle">&#9776;</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <img src="./assets/my-portfolio-image.jpg" alt="Ashuku Prophecy" class="profile-pic">
+    <div class="hero-content">
+        <h2>Hi, I'm <span class="highlight">Ashuku Prophecy</span></h2>
+        <h3>A Passionate <span>Web Developer</span> & <span>Designer</span> also a <span>digital-marketer</span></h3>
+        <p>I create modern, responsive websites that bring ideas to life and craft digital experiences blending creativity with precision.</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <p>I'm a creative web developer & designer who loves turning complex problems into elegant digital experiences. I build interfaces that are beautiful, intuitive, and efficient.</p>
+    <p style="text-align:center;">
+          <h3>Skills / Expertise:</h3>  
+                  I am a passionate and results-driven Digital Marketer with a strong focus on helping brands grow their online presence. I sell digital products that attract attention and drive measurable results. I thrive on crafting engaging stories, analyzing performance data, and turning insights into impactful strategies that elevate businesses,i'm also a web developer/designer, and my coding skill are exceptional, when it comes to <strong>HTML,CSS,AND JAVASCRIPT</strong>.       </p>
+
+        
+        <p style="text-align:center;">
+          <h3>Mission / Goals:</h3>  
+                  My mission is to help you create meaningful digital footprints by combining creativity, strategy, and data-driven insights. I believe digital marketing is not just about visibility but about creating genuine connections and driving real business growth.
+        </p>
+        <p style="text-align:center;">
+          <h3>conclusion:</h3>  
+          Let’s work together to take your brand to the next level. I’m always excited to collaborate on projects that challenge the norm and deliver measurable impacts.
+        </p>
+    
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">UI/UX Design</div>
+        <div class="skill">Responsive Design</div>
+        <div class="skill">Problem Solving</div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="projects">
+    <h2>My Projects</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>A personal website showcasing my design and development work.</p>
+            <a href="#home" class="active">
+            <img src="./assets/portfolio.webp" alt="Portfolio Project">
+        </a>
+        <a href="#home" class="active">Visit my webpage</a>
+        </div>
+        <div class="card">
+            <h3>Food Delivery Site</h3>
+            <p>Responsive online store built with HTML, CSS, and JavaScript.</p>
+            <a href="https://prophecy-hubs.github.io./fresh-bite-prophecy/">
+            <img src="./assets/food-delivery.avif" alt="Food Delivery Project">
+        </a>
+        <a href="https://prophecy-hubs.github.io./fresh-bite-prophecy/">Visit my Website</a>
+        </div>
+        <div class="card">
+            <h3>Landing Page</h3>
+            <p>Creative landing page with animation and modern UI design.</p>
+            <img src="./assets/landing page.webp" alt="Landing Page Project">
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="products">
+    <h2>My Products</h2>
+    <div class="card-grid">
+        <div class="card">
+            <u><h3>Women’s snearker</h3></u>
+            <p>
+             <div class="product-details">
+                <p><strong>Material:</strong> Breathable mesh with cushioned sole</p>
+                <p><strong>Sizes:</strong> 36–42</p>
+                <p><strong>Colors:</strong> White, Pink, Black</p>
+            </div><br>
+            <div class="description">
+                <p>Step into comfort and confidence with our Women’s Sneaker — a perfect blend of modern style and everyday comfort. Designed for active women who love to stay on the move, these sneakers are lightweight, flexible, and effortlessly fashionable.</p>
+            </div>  
+            </p>
+            <img src="./assets/product 1.jpg" alt="Product 1">
+        </div>
+
+
+
+
+
+        <div class="card">
+             <u><h3>Streetwear</h3></u>
+            <p>
+              <div class="product-details">
+                <p><strong>Material:</strong> 100% Premium Cotton</p>
+                <p><strong>Available Sizes:</strong> S, M, L, XL</p>
+                <p><strong>Style:</strong> Casual / Streetwear</p>
+            </div><br> 
+            <div class="description">
+                <p>Make a bold statement with this timeless black outfit — sleek, versatile, and effortlessly stylish. Whether for a night out or a casual hangout, it pairs perfectly with any accessory or footwear for a complete, confident look.</p>
+            </div> 
+            </p>
+            <img src="./assets/product 2.jpg" alt="Product 2" height="280vh">
+        </div>
+        <div class="card">
+             <u><h3>classic white shirt</h3></u>
+            <p>
+                <div class="product-details">
+                <p><strong>Fabric:</strong> Soft Cotton Blend</p>
+                <p><strong>Fit:</strong> Slim Fit / Regular Fit</p>
+                <p><strong>Occasion:</strong> Office, Casual, or Formal Events</p>
+            </div><br>
+            <div class="description">
+                <p>A wardrobe essential that never goes out of style. This classic white shirt is breathable, elegant, and easy to pair with jeans or trousers for any occasion — from meetings to casual outings.</p>
+            </div>
+            </p>
+            <img src="./assets/product 3.jpg" alt="Product 3" height="265vh">
+        </div>
+        <div class="card">
+             <u><h3>Foods&Foodstuffs</h3></u>
+            <p>
+              <div class="product-details">
+                <p><strong>Includes:</strong> Rice, Beans, Oil, Seasoning, and Spices</p>
+                <p><strong>Package Size:</strong> 10kg Bundle</p>
+                <p><strong>Freshness Guaranteed:</strong> 100% organic ingredients</p>
+            </div><br>
+            <div class="description">
+                <p>Enjoy healthy and fresh essentials for your daily meals. Our premium food stuffs bundle provides everything you need to prepare delicious, home-cooked dishes with high-quality, natural ingredients.</p>
+            </div>  
+            </p>
+            <img src="./assets/product 4.jpg" alt="Product 4"height="250vh" >
+        </div>
+        <div class="card">
+            <u><h3>phones</h3></u>
+            <p>
+             <div class="product-details">
+                <p><strong>Model:</strong> iPhone 16 Pro Max (2025)</p>
+                <p><strong>Display:</strong> 6.9" Super Retina XDR OLED</p>
+                <p><strong>Storage Options:</strong> 256GB / 512GB / 1TB</p>
+            </div><br>
+            <div class="description">
+                <p>Experience innovation at its peak with the latest iPhone. Powered by the A18 Bionic chip, it delivers lightning-fast performance, an advanced camera system, and an elegant titanium design built for the future.</p>
+            </div>   
+            </p>
+            <img src="./assets/product 5.jpg" alt="Product 5" height="195vh">
+        </div>
+        <div class="card">
+            <u><h3>Men  snearker</h3></u>
+            <p>
+               <div class="product-details">
+                <p><strong>Material:</strong> Genuine Leather</p>
+                <p><strong>Type:</strong> Formal / Casual Loafers</p>
+                <p><strong>Color Options:</strong> Black, Brown</p>
+            </div><br>
+            <div class="description">
+                <p>Walk with confidence and style in our latest men’s shoe collection. Designed for comfort and durability, these shoes are perfect for both office wear and evening occasions.</p>
+            </div> 
+            </p>
+            <img src="./assets/product 6.jpg" alt="Product 6" height="290vh">
+        </div>
+         <div class="card">
+            <u><h3>Smart eye-glasses</h3></u>
+            <p>
+              <div class="product-details">
+                <p><strong>Technology:</strong> Smart AR Display with Voice Assistant</p>
+                <p><strong>Battery Life:</strong> Up to 12 hours</p>
+                <p><strong>Connectivity:</strong> Bluetooth 5.3, Wi-Fi</p>
+            </div><br>
+            <div class="description">
+                <p>See the world differently with AI Eyeglass — a revolutionary wearable that blends style with intelligence. Get instant navigation, real-time translations, and voice-assisted updates directly in your line of sight.</p>
+            </div>  
+            </p>
+            <img src="./assets/product 7.jpg" alt="Product 7" height="215vh">
+        </div>
+
+        <div class="card">
+            <u><h3>laptops</h3></u>
+            <p>
+             <div class="product-details">
+                <p><strong>Processor:</strong> Intel Core i9 / Apple M3 Pro</p>
+                <p><strong>RAM:</strong> 32GB DDR5</p>
+                <p><strong>Storage:</strong> 1TB SSD</p>
+            </div><br>
+            <div class="description">
+                <p>Unleash your creativity with a high-performance laptop designed specifically for developers. Fast, powerful, and reliable — it’s perfect for coding, design, and multitasking with ease.</p>
+            </div>   
+            </p>
+            <img src="./assets/product 8.jpg" alt="Product 8" height="250vh">
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Interested in working together or just want to say hi? Drop a message!</p>
+
+    <div class="contact-container">
+        <form onsubmit="sayMessageSent(event)">
+            <input type="text" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Your Email Address" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+
+    <!-- Brand / Info -->
+    <div class="footer-section">
+      <h3>A.p (codes)</h3>
+      <p class="author">My Portfolio © 2025 Ashuku Prophecy.</p>
+      <p>All Rights Reserved.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a><br>
+      <a href="#products">Products</a><br>
+      <a href="#contact">Contact</a><br>
+      <a href="#projects">Projects</a><br>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h3>Customer Support</h3>
+      <p>Email: <a href="mailto:prophecy453@gmail.com">prophecy453@gmail.com</a></p>
+      <p>Phone: +234 811 693 1113, +234 907 334 2799</p>
+      <p>Address: 37 Omoteko Street, Okuokoko, Delta State, Nigeria</p>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="footer-socials">
+        <a href="https://wa.me/2348116931113" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://web.facebook.com/" target="_blank"><i class="fa-brands fa-square-facebook"></i></a>
+        <a href="https://x.com/" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    <p>( A.p code )Designed & Built by <strong>Ashuku Prophecy</strong></p>
+  </div>
+</footer>
+
+
+<script>
+// Smooth scroll & active link
+const navLinks = document.querySelectorAll('.nav-links a');
+navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+        navLinks.forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// Mobile menu toggle
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav-links');
+toggle.addEventListener('click', () => {
+    nav.classList.toggle('show');
+});
+
+
+function sayMessageSent(event) {
+    event.preventDefault(); // prevent page reload
+    alert('Message sent successfully,I will get back to you!');
+}
+
+</script>
+
+
+</body>
+</html>
